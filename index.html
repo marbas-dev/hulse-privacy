@@ -54,7 +54,8 @@ analytics</strong> that you can turn off. This policy explains, plainly, what ea
 <h2>The short version</h2>
 <ul>
   <li>Your <strong>progress</strong> (scores, coins, items, missions, streak, league tier, statistics) and your
-    <strong>settings</strong> are stored <strong>only on your device</strong>. We never send them anywhere and we cannot see them.</li>
+    <strong>settings</strong> are stored <strong>on your device</strong>, and we never receive them. Only what this page
+    lists leaves the device: run scores to Game Center if you use it, coarse score bands to analytics if it is on.</li>
   <li>Hulse has <strong>no account of its own, no login, and no sign-up</strong>, and we operate <strong>no servers</strong>.
     For <strong>anonymous, aggregated</strong> usage analytics we use <strong>TelemetryDeck</strong> — no personal data, no
     advertising identifier, and you can turn it off in the app’s <strong>Settings</strong>. The only optional identity is
@@ -68,14 +69,15 @@ analytics</strong> that you can turn off. This policy explains, plainly, what ea
 </ul>
 
 <h2>Information stored on your device</h2>
-<p>The following stay on your device, in iOS local storage (<code>UserDefaults</code>), and are
-never transmitted to us or anyone else:</p>
+<p>The following stay on your device, in iOS local storage (<code>UserDefaults</code>), and are not sent to us:</p>
 <ul>
   <li>Your scores and statistics, your coins, the prints, needles and sound packs you own, your upgrades, missions,
     daily streak, Issue Track and sticker progress, and your league tier.</li>
   <li>Your preferences (sound, music, haptics, reminders, reduced motion, analytics, tap latency).</li>
+  <li>The ids of consumable purchases already delivered, so a purchase is never paid out twice.</li>
 </ul>
-<p>You can erase this data at any time in Hulse → <strong>Settings</strong> → <strong>RESET PROGRESS</strong>, or by deleting the app.</p>
+<p>Hulse → <strong>Settings</strong> → <strong>RESET PROGRESS</strong> starts play over (what you bought and your
+analytics choice stay). Deleting the app erases all of it.</p>
 
 <h2>In-app purchases</h2>
 <p>Hulse offers optional purchases (the No-Ads Pack, the Gold Card, coin packs, a one-time starter pack and
@@ -135,22 +137,25 @@ at any time in Hulse → <strong>Settings</strong> → <strong>ANONYMOUS USAGE D
 <p>What is sent is limited to coarse, non-identifying events: the app launched, a run started (and whether it was
 the Daily Issue), a run ended (with the score reported only as a <strong>broad band</strong> — for example “26–50”,
 never the exact value — the run length as a broad band, and whether you continued or reached fever), and a continue
-was used (after an ad, or with the No-Ads Pack). No purchase details are sent.</p>
-<p>We do <strong>not</strong> send your name, email, exact score, Apple’s advertising identifier
-(IDFA), or any data that identifies you, and we do <strong>not</strong> use this to track you
-across other apps or websites. TelemetryDeck is designed so this data cannot be tied back
-to an individual user or device identity, and processes it on our behalf under its own
+was used (after an ad, with coins, or with the No-Ads Pack). No purchase details are sent.</p>
+<p>With each event the TelemetryDeck SDK also sends standard device and app information (device model, iOS and app
+version, language, region, time zone, screen size, accessibility settings, session counts) and a <strong>one-way hash
+of a per-app device identifier</strong> (Apple’s identifier for vendor, not the IDFA), which lets it count devices and
+sessions.</p>
+<p>We do <strong>not</strong> send your name, email, exact score or Apple’s advertising identifier
+(IDFA), and we do <strong>not</strong> use this to track you across other apps or websites. We do not link these
+events to you or to any account; TelemetryDeck processes them on our behalf under its own
 privacy terms (<a href="https://telemetrydeck.com/privacy/">telemetrydeck.com/privacy</a>).</p>
 
 <h2>Game Center (leaderboard and weekly league)</h2>
 <p>Hulse offers an <strong>optional</strong> worldwide high-score leaderboard and a <strong>weekly league</strong> using
-<strong>Apple Game Center</strong>. If you are signed into Game Center, the score at the end of a run is
-submitted to the all-time leaderboard and to the weekly leaderboard of your league, and your
+<strong>Apple Game Center</strong>. If you are signed into Game Center, the score of each normal or Daily Issue
+run is submitted to the all-time leaderboard and to the weekly leaderboard of your league, and your
 <strong>Game Center alias</strong> and scores are shown to other players. Your league rank, promotion and relegation
 are worked out on your device from Game Center’s standings. This is handled by <strong>Apple</strong> under
 Apple’s Privacy Policy (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>);
 Hulse keeps <strong>no servers and no copy of this data</strong> of its own.</p>
-<p>Game Center is <strong>optional</strong>: if you do not sign in, the game is fully playable,
+<p>Game Center is <strong>optional</strong>: if you do not sign in, you can play everything except the weekly league,
 no score is submitted, and nothing about you is shown. You can turn Game Center
 off at any time in iOS <strong>Settings → Game Center</strong>.</p>
 
@@ -161,8 +166,9 @@ device token sent anywhere. They are <strong>off</strong> until you allow them; 
 <strong>Settings</strong> → <strong>NOTIFICATIONS</strong> or in iOS Settings.</p>
 
 <h2>Sharing</h2>
-<p>When you tap a share button, Hulse opens the iOS share sheet with a short text (your score and a link to the
-App Store page). Nothing is sent unless you choose where to share it.</p>
+<p>When you tap a share button, Hulse opens the iOS share sheet with a poster image of your run (score, issue number,
+combo and other run stats) and a short text with a link to the App Store page. Nothing is sent unless you choose
+where to share it.</p>
 
 <h2>Tracking and the IDFA</h2>
 <p>Hulse does <strong>not</strong> track you in the sense defined by Apple’s App Tracking
@@ -181,8 +187,8 @@ not (and will not) present an ATT prompt. Our App Store privacy label reports
     or a reinstall.</li>
   <li>Game Center scores are kept by Apple under Apple’s policies; you control them through your Game Center
     account.</li>
-  <li>Analytics events are kept by TelemetryDeck in aggregated form under its own terms; they carry nothing that
-    identifies you, so they cannot be looked up or deleted per person.</li>
+  <li>Analytics events are kept by TelemetryDeck under its own terms. They carry no name, email or IDFA and are not
+    linked to an account; turning analytics off stops them and drops the ones not yet sent.</li>
   <li>Data processed by Google to serve ads is retained and deleted according to
     Google’s policies, linked above.</li>
 </ul>
@@ -190,8 +196,8 @@ not (and will not) present an ATT prompt. Our App Store privacy label reports
 <h2>Children</h2>
 <p>Hulse contains no objectionable content and no user-generated content, and is
 rated for general audiences. It is <strong>not directed to children</strong> and we do not
-knowingly collect personal information from children. Ad content is constrained
-to a general-audiences rating in our ad provider’s settings. If you believe a
+knowingly collect personal information from children. Ad content is limited to a
+general-audiences rating, both in the app and in our ad account. If you believe a
 child has provided information through the ad service, contact Google via the
 links above; for any concern about the app, contact us at
 <a href="mailto:aytacmetu@gmail.com">aytacmetu@gmail.com</a>.</p>
@@ -202,7 +208,7 @@ personal data, to object to or restrict certain processing, and to withdraw
 consent. Because Hulse holds no personal data about you on any server:</p>
 <ul>
   <li><strong>Access/erasure of app data:</strong> all app data is on your device under your
-    control; erase it with Settings → RESET PROGRESS or delete the app.</li>
+    control; RESET PROGRESS starts play over, deleting the app erases it.</li>
   <li><strong>Ad-related data:</strong> exercise your rights with Google, the controller for that
     processing, via the links above; withdraw ad consent at any time using the
     in-app consent form (see “Your consent choices”).</li>
