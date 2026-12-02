@@ -39,7 +39,7 @@
 
 <h1>Hulse — Privacy Policy</h1>
 <div class="meta">
-  <div><strong>Effective date:</strong> November 16, 2026 (Hulse 3.0; interstitial ads added the same day)</div>
+  <div><strong>Effective date:</strong> December 2, 2026 (Hulse 3.0.1; purchase records shared with RevenueCat)</div>
   <div><strong>App:</strong> Hulse (iOS)</div>
   <div><strong>Developer:</strong> Magnus Creative</div>
   <div><strong>Contact:</strong> <a href="mailto:aytacmetu@gmail.com">aytacmetu@gmail.com</a></div>
@@ -47,7 +47,8 @@
 
 <p>Hulse is a single-player reflex game. The game itself runs entirely on your
 device. A few features use the internet or Apple’s services: <strong>ads</strong> (rewarded videos you choose to
-watch, and a full-screen ad between some runs), <strong>optional in-app purchases</strong>, an <strong>optional Game Center
+watch, and a full-screen ad between some runs), <strong>optional in-app purchases</strong> (with a purchase service,
+RevenueCat, that lets us see our sales), an <strong>optional Game Center
 leaderboard and weekly league</strong>, <strong>optional reminders</strong>, and <strong>anonymous, aggregated usage
 analytics</strong> that you can turn off. This policy explains, plainly, what each involves.</p>
 
@@ -62,7 +63,9 @@ analytics</strong> that you can turn off. This policy explains, plainly, what ea
     <strong>Apple Game Center</strong>, which you control and can turn off in iOS Settings.</li>
   <li>To show ads, Google’s advertising service (Google AdMob) processes some data. We have configured ads to be
     <strong>non-personalized</strong>, and the No-Ads Pack removes the full-screen ads between runs.</li>
-  <li>Purchases are handled by <strong>Apple</strong>. We never see your payment details.</li>
+  <li>Purchases are handled by <strong>Apple</strong>. We never see your payment details. A copy of your App Store
+    purchase records goes to <strong>RevenueCat</strong>, a purchase service, so that we can see our sales; it is not
+    tied to your name, email or Apple Account.</li>
   <li>We do <strong>not</strong> use Apple’s advertising identifier (IDFA), we do <strong>not</strong> show an
     App Tracking Transparency prompt, and Hulse does <strong>not</strong> track you across other
     apps or websites.</li>
@@ -83,8 +86,27 @@ analytics choice stay). Deleting the app erases all of it.</p>
 <p>Hulse offers optional purchases (the No-Ads Pack, the Gold Card, coin packs, a one-time starter pack and
 the piggy bank). Payment is processed entirely by <strong>Apple</strong> through the App Store under your Apple Account;
 we do not receive your name, payment details or Apple Account. The app checks Apple’s signed purchase records
-on your device to unlock what you bought, and keeps no record of purchases anywhere else. Purchases that you own
-permanently can be restored with <strong>Settings</strong> → <strong>RESTORE PURCHASES</strong>.</p>
+on your device to unlock what you bought; that decision is made on your device, not by any server. A copy of the
+purchase records also goes to RevenueCat (next section). Purchases that you own permanently can be restored with
+<strong>Settings</strong> → <strong>RESTORE PURCHASES</strong>.</p>
+
+<h2>Purchase records (RevenueCat)</h2>
+<p>We use <strong>RevenueCat</strong>, a purchase service, to see our sales. While the game is open, the RevenueCat SDK
+in Hulse sends RevenueCat:</p>
+<ul>
+  <li>your App Store purchase records for Hulse (which product, when, the transaction details),</li>
+  <li>a random anonymous ID the app creates,</li>
+  <li>the device ID Apple gives this app (identifierForVendor, not the IDFA), which RevenueCat sends with every
+    request,</li>
+  <li>standard app and device information (app and iOS version, device model, language, storefront country),
+    and</li>
+  <li>whether the app has asked for tracking permission (it never does, so this reads “not asked”).</li>
+</ul>
+<p>None of this is tied to your name, email, Apple Account or advertising identifier, and none of it is used for ads
+or tracking. Whether you own something is decided by the App Store on your device, not by RevenueCat, so purchases
+keep working offline. RevenueCat processes these records on our behalf and keeps them for as long as Hulse uses its
+service, under its own policy:
+<a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
 
 <h2>Advertising (Google AdMob)</h2>
 <p>Hulse shows <strong>two kinds of ad</strong>, and <strong>no banner ads</strong>:</p>
@@ -172,17 +194,22 @@ where to share it.</p>
 
 <h2>Tracking and the IDFA</h2>
 <p>Hulse does <strong>not</strong> track you in the sense defined by Apple’s App Tracking
-Transparency framework. We do not access Apple’s advertising identifier (IDFA),
-we include no <code>AdSupport</code> or <code>AppTrackingTransparency</code> code, and we therefore do
-not (and will not) present an ATT prompt. Our App Store privacy label reports
+Transparency framework. We do not access Apple’s advertising identifier (IDFA):
+Hulse’s own code makes no <code>AdSupport</code> or <code>AppTrackingTransparency</code> calls, and we therefore do
+not (and will not) present an ATT prompt. The RevenueCat SDK only reads whether that permission was asked (see
+“Purchase records”), and its Apple ad-attribution feature is not turned on. Our App Store privacy label reports
 <strong>“Data Used to Track You: No.”</strong></p>
 
 <h2>Data retention and deletion</h2>
 <ul>
   <li>On-device data (progress, settings) persists until you erase it with <strong>Settings → RESET PROGRESS</strong>
     or remove the app; it is never sent to us.</li>
-  <li>We operate <strong>no servers</strong> and keep <strong>no user database</strong>, so there is nothing for
-    us to retain or delete on our side.</li>
+  <li>We operate <strong>no servers</strong> of our own and keep <strong>no user database</strong>. The only records
+    kept for us are the purchase records at RevenueCat.</li>
+  <li>Purchase records at RevenueCat are kept for as long as Hulse uses the service. To have yours removed, email us
+    the order ID from the App Store receipt (Apple emails it after the purchase); the records are not tied to you, so
+    the order ID is how we find them. Deleting the app removes the random anonymous ID from your device; a new install
+    starts with a new one.</li>
   <li>Your purchases stay with your Apple Account (Apple’s records), so you can restore permanent ones after a reset
     or a reinstall.</li>
   <li>Game Center scores are kept by Apple under Apple’s policies; you control them through your Game Center
@@ -205,7 +232,7 @@ links above; for any concern about the app, contact us at
 <h2>Your rights (GDPR / EEA-UK, and KVKK / Türkiye)</h2>
 <p>Depending on where you live, you may have rights to access, correct, or delete
 personal data, to object to or restrict certain processing, and to withdraw
-consent. Because Hulse holds no personal data about you on any server:</p>
+consent. Hulse holds no personal data about you on a server of its own:</p>
 <ul>
   <li><strong>Access/erasure of app data:</strong> all app data is on your device under your
     control; RESET PROGRESS starts play over, deleting the app erases it.</li>
@@ -213,6 +240,8 @@ consent. Because Hulse holds no personal data about you on any server:</p>
     processing, via the links above; withdraw ad consent at any time using the
     in-app consent form (see “Your consent choices”).</li>
   <li><strong>Analytics:</strong> turn it off at any time in Settings → ANONYMOUS USAGE DATA.</li>
+  <li><strong>Purchase records:</strong> email us the order ID from your App Store receipt to have them removed from
+    RevenueCat (see “Data retention and deletion”).</li>
 </ul>
 <p>The legal basis for non-personalized advertising is your <strong>consent</strong> (collected
 via UMP where required) and our legitimate interest in funding a free game with non-personalized ads. For users in Türkiye,
